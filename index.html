@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifecycle — Campaigns</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="campaigns.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><div class="logo"><div class="logo-mark">L</div><span>LIFECYCLE</span></div><button class="sidebar-collapse-btn" id="sidebarCollapse"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
+    <nav class="sidebar-nav">
+        <div class="nav-section">
+            <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="1" width="6" height="6" stroke="currentColor" stroke-width="1.3"/><rect x="1" y="9" width="6" height="6" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="6" height="6" stroke="currentColor" stroke-width="1.3"/></svg><span>Dashboard</span></a>
+            <a href="#" class="nav-item active"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3H14M2 8H14M2 13H9" stroke="currentColor" stroke-width="1.3"/></svg><span>Campaigns</span></a>
+            <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M2 14C2 11.2 4.7 9 8 9C11.3 9 14 11.2 14 14" stroke="currentColor" stroke-width="1.3"/></svg><span>Segments</span></a>
+            <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 14L5 9L9 11L15 4" stroke="currentColor" stroke-width="1.3"/><path d="M12 4H15V7" stroke="currentColor" stroke-width="1.3"/></svg><span>Analytics</span></a>
+        </div>
+        <div class="nav-section"><span class="nav-label">CHANNELS</span>
+            <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" stroke="currentColor" stroke-width="1.3"/><path d="M1 4L8 9L15 4" stroke="currentColor" stroke-width="1.3"/></svg><span>Email</span></a>
+            <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3H14V12H5L2 15V3Z" stroke="currentColor" stroke-width="1.3"/></svg><span>SMS</span></a>
+            <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/></svg><span>WhatsApp</span></a>
+        </div>
+        <div class="nav-section"><span class="nav-label">SYSTEM</span>
+            <a href="#" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M8 1V3M8 13V15M1 8H3M13 8H15" stroke="currentColor" stroke-width="1.3"/></svg><span>Settings</span></a>
+        </div>
+    </nav>
+    <div class="sidebar-footer"><div class="user-info"><div class="user-avatar">A</div><div class="user-details"><span class="user-name">Anurag</span><span class="user-plan">PRO</span></div></div></div>
+</aside>
+<main class="main">
+<!-- LIST VIEW -->
+<div id="viewList">
+    <header class="topbar"><div class="topbar-left"><button class="sidebar-toggle-btn" id="sidebarExpand"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="topbar-title-group"><h1 class="page-title">Campaigns</h1><span class="page-subtitle">Manage and monitor</span></div></div><div class="topbar-right"><button class="btn-create" id="openCreateModal">+ Create Campaign</button></div></header>
+    <div class="content">
+        <div class="stats-grid"><div class="stat-card"><span class="stat-label">TOTAL</span><div class="stat-row"><span class="stat-value">24</span></div></div><div class="stat-card"><span class="stat-label">ACTIVE</span><div class="stat-row"><span class="stat-value">8</span></div></div><div class="stat-card"><span class="stat-label">SENT</span><div class="stat-row"><span class="stat-value">1.2M</span></div></div><div class="stat-card"><span class="stat-label">OPEN RATE</span><div class="stat-row"><span class="stat-value">34.2%</span></div></div></div>
+        <div class="list-toolbar">
+            <div class="search-box"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M11 11L14 14" stroke="currentColor" stroke-width="1.3"/></svg><input type="text" id="campaignSearch" placeholder="Search campaigns..." /></div>
+            <div class="filter-bar">
+                <div class="filter-chip-group">
+                    <button class="filter-chip active" data-filter="channel" id="filterChannelBtn">All Channels ▾</button>
+                    <button class="filter-chip active" data-filter="type" id="filterTypeBtn">All Types ▾</button>
+                    <button class="filter-chip active" data-filter="status" id="filterStatusBtn">All Status ▾</button>
+                    <button class="filter-chip" data-filter="date" id="filterDateBtn">Date Range ▾</button>
+                </div>
+            </div>
+        </div>
+        <!-- Filter Dropdowns (custom UI) -->
+        <div class="filter-dropdown" id="filterChannelDD" style="display:none">
+            <div class="filter-dd-item active" data-value="">All Channels</div>
+            <div class="filter-dd-item" data-value="email">Email</div>
+            <div class="filter-dd-item" data-value="sms">SMS</div>
+            <div class="filter-dd-item" data-value="whatsapp">WhatsApp</div>
+        </div>
+        <div class="filter-dropdown" id="filterTypeDD" style="display:none">
+            <div class="filter-dd-item active" data-value="">All Types</div>
+            <div class="filter-dd-item" data-value="one-time">One Time</div>
+            <div class="filter-dd-item" data-value="event-triggered">Event Triggered</div>
+        </div>
+        <div class="filter-dropdown" id="filterStatusDD" style="display:none">
+            <div class="filter-dd-item active" data-value="">All Status</div>
+            <div class="filter-dd-item" data-value="live">Live</div>
+            <div class="filter-dd-item" data-value="completed">Completed</div>
+            <div class="filter-dd-item" data-value="paused">Paused</div>
+            <div class="filter-dd-item" data-value="draft">Draft</div>
+            <div class="filter-dd-item" data-value="archived">Archived</div>
+        </div>
+        <div class="filter-dropdown filter-dd-date" id="filterDateDD" style="display:none">
+            <div class="filter-dd-presets">
+                <button class="filter-dd-preset active" data-range="">All Time</button>
+                <button class="filter-dd-preset" data-range="7">Last 7 days</button>
+                <button class="filter-dd-preset" data-range="30">Last 30 days</button>
+                <button class="filter-dd-preset" data-range="90">Last 90 days</button>
+            </div>
+            <div class="filter-dd-custom">
+                <label>From</label><input type="date" class="f-input" id="filterDateFrom" />
+                <label>To</label><input type="date" class="f-input" id="filterDateTo" />
+            </div>
+        </div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>CAMPAIGN</th><th>CHANNEL</th><th>TYPE</th><th>STATUS</th><th>SENT</th><th>OPEN RATE</th><th>CTR</th><th>DATE / TIME</th><th>ACTIONS</th></tr></thead><tbody id="campaignTableBody"></tbody></table></div></div>
+    </div>
+</div>
+
+<!-- CAMPAIGN DETAIL VIEW -->
+<div id="viewDetail" style="display:none">
+    <header class="topbar"><div class="topbar-left"><button class="btn-back" id="backToListFromDetail">← Campaigns</button><div class="topbar-title-group"><h1 class="page-title" id="detailName">—</h1><span class="page-subtitle" id="detailSubtitle">—</span></div></div><div class="topbar-right" id="detailActions"></div></header>
+    <div class="content">
+        <div class="stats-grid" id="detailStats"></div>
+        <div class="detail-grid">
+            <div class="card"><div class="card-head"><h3>Campaign Info</h3></div><div class="card-body-pad" id="detailInfo"></div></div>
+            <div class="card"><div class="card-head"><h3>Delivery & Schedule</h3></div><div class="card-body-pad" id="detailDelivery"></div></div>
+        </div>
+        <div class="detail-grid">
+            <div class="card"><div class="card-head"><h3>Performance</h3></div><div class="card-body-pad" id="detailPerformance"></div></div>
+            <div class="card"><div class="card-head"><h3>Audience</h3></div><div class="card-body-pad" id="detailAudience"></div></div>
+        </div>
+        <div class="card"><div class="card-head"><h3>Message Preview</h3></div><div class="card-body-pad" id="detailMessage"></div></div>
+    </div>
+</div>
+
+<!-- SETUP VIEW -->
+<div id="viewSetup" style="display:none">
+    <header class="topbar"><div class="topbar-left"><button class="btn-back" id="backToList">← Campaigns</button><div class="topbar-title-group"><h1 class="page-title">Create Campaign</h1><span class="page-subtitle" id="setupSubtitle">Email · One Time</span></div></div><div class="topbar-right"><button class="btn-draft" id="saveDraftBtn">Save as Draft</button></div></header>
+    <div class="content">
+        <div class="step-indicator"><div class="step active" data-step="1"><div class="step-number">1</div><span class="step-label">Audience</span></div><div class="step-connector"></div><div class="step" data-step="2"><div class="step-number">2</div><span class="step-label">Message</span></div><div class="step-connector"></div><div class="step" data-step="3"><div class="step-number">3</div><span class="step-label">Schedule</span></div></div>
+
+        <!-- STEP 1 -->
+        <div class="step-content active" id="stepAudience">
+            <div class="card"><div class="card-head"><h3>Campaign Details</h3></div><div class="card-body-pad">
+                <div class="form-group"><label class="form-label">Campaign Name</label><input type="text" class="f-input full-w" id="campaignName" placeholder="e.g. Summer Sale Blast" /></div>
+                <div class="form-group"><label class="form-label">Tags</label><div class="tags-wrap"><div class="tags-list" id="tagsList"></div><div class="tags-input-row"><select class="f-select" id="tagSelect"><option value="">Select tag...</option><option value="promotional">Promotional</option><option value="transactional">Transactional</option><option value="onboarding">Onboarding</option><option value="re-engagement">Re-engagement</option><option value="seasonal">Seasonal</option></select><input type="text" class="f-input" id="newTagInput" placeholder="New tag..." style="width:100px;" /><button type="button" class="btn-outline" id="addTagBtn">+</button></div></div></div>
+            </div></div>
+            <div class="card"><div class="card-head"><h3>Audience</h3></div><div class="card-body-pad">
+                <div id="eventTriggerSection" style="display:none" class="form-group"><label class="form-label">Trigger Event</label><select class="f-select full-w" id="triggerEventSelect"><option value="">Select event...</option><option value="purchase_completed">Purchase Completed</option><option value="cart_abandoned">Cart Abandoned</option><option value="signup_completed">Signup Completed</option><option value="product_viewed">Product Viewed</option><option value="subscription_renewed">Subscription Renewed</option><option value="payment_failed">Payment Failed</option></select></div>
+                <div class="form-group"><label class="form-label">Segment</label><select class="f-select full-w" id="segmentSelect"><option value="">Choose a saved segment...</option><option value="all-users">All Users (142,300)</option><option value="active-30d">Active last 30 days (89,200)</option><option value="high-ltv">High LTV > $500 (12,400)</option><option value="churned">Churned Users (34,100)</option><option value="new-signups">New Signups 7d (3,200)</option></select></div>
+                <button type="button" class="btn-outline" id="showAudienceCount">Show Audience Count</button>
+                <div id="segmentPreview" style="display:none" class="segment-preview"><span id="segmentPreviewCount">—</span><span id="segmentPreviewReach">—</span></div>
+            </div></div>
+            <div class="step-nav"><div></div><button class="step-nav-btn next" id="stepAudienceNext">Next: Message →</button></div>
+        </div>
+
+        <!-- STEP 2: Message -->
+        <div class="step-content" id="stepMessage">
+            <!-- A/B Bar -->
+            <div class="ab-row"><label class="toggle-btn"><input type="checkbox" id="abTestToggle" /><span class="toggle-slider"></span></label><span class="ab-label">A/B Test</span></div>
+            <div class="variant-bar" id="variantBar" style="display:none"><div class="variant-tabs" id="variantTabs"></div><button type="button" class="variant-add-btn" id="addVariantBtn" title="Add variant">+</button><span class="variant-split-info" id="variantSplitInfo"></span></div>
+
+            <!-- EMAIL EDITOR -->
+            <div id="emailEditor">
+                <!-- Templates -->
+                <div class="template-section"><button type="button" class="template-btn" id="browseTemplatesBtn">📂 Browse Templates</button><button type="button" class="template-btn outline" id="saveAsTemplateBtn">💾 Save as Template</button></div>
+
+                <!-- Meta -->
+                <div class="card email-meta-card"><div class="email-meta-fields">
+                    <div class="meta-row"><div class="meta-field full"><label>Subject Line</label><div class="rich-input" contenteditable="true" id="emailSubject" data-placeholder="Type subject line..."></div><span class="meta-hint" id="subjectCount">0/150</span></div></div>
+                    <div class="meta-row"><div class="meta-field full"><label>Preview Text</label><div class="rich-input" contenteditable="true" id="emailPreheader" data-placeholder="Preview text..."></div><span class="meta-hint" id="preheaderCount">0/100</span></div></div>
+                    <div class="meta-row">
+                        <div class="meta-field"><label>Sender Name</label><input type="text" class="f-input full-w" id="emailFromName" placeholder="Your Brand" /></div>
+                        <div class="meta-field"><label>Reply-to Email</label><input type="email" class="f-input full-w" id="emailReplyTo" placeholder="reply@company.com" /></div>
+                    </div>
+                    <div class="meta-row">
+                        <div class="meta-field"><label>Connector</label><select class="f-select full-w" id="emailConnector"><option>Default SMTP</option><option>SendGrid</option><option>Amazon SES</option><option>Mailgun</option></select></div>
+                        <div class="meta-field"><label>Sender Email</label><select class="f-select full-w" id="emailSender"><option>hello@company.com</option><option>marketing@company.com</option><option>noreply@company.com</option></select></div>
+                    </div>
+                </div></div>
+
+                <!-- Editor -->
+                <div class="editor-toolbar"><div class="toolbar-left"><button class="toolbar-btn" id="undoBtn" title="Undo">↩</button><button class="toolbar-btn" id="redoBtn" title="Redo">↪</button><span class="toolbar-divider"></span><button class="toolbar-btn active" id="previewDesktop" title="Desktop">🖥</button><button class="toolbar-btn" id="previewPhone" title="Mobile">📱</button></div></div>
+                <div class="editor-layout">
+                    <div class="editor-panel-left">
+                        <div class="panel-tabs"><button class="panel-tab active" data-panel="blocks">Content</button><button class="panel-tab" data-panel="rows">Rows</button><button class="panel-tab" data-panel="settings">Settings</button></div>
+                        <div class="panel-section" id="panelBlocks"><div class="block-palette" id="blockPalette">
+                            <div class="palette-block" draggable="true" data-block="text"><span>✎ Text</span></div>
+                            <div class="palette-block" draggable="true" data-block="image"><span>🖼 Image</span></div>
+                            <div class="palette-block" draggable="true" data-block="button"><span>▢ Button</span></div>
+                            <div class="palette-block" draggable="true" data-block="divider"><span>— Divider</span></div>
+                            <div class="palette-block" draggable="true" data-block="spacer"><span>↕ Spacer</span></div>
+                            <div class="palette-block" draggable="true" data-block="video"><span>▶ Video</span></div>
+                            <div class="palette-block" draggable="true" data-block="html"><span>&lt;/&gt; HTML</span></div>
+                            <div class="palette-block" draggable="true" data-block="menu"><span>☰ Menu</span></div>
+                        </div></div>
+                        <div class="panel-section" id="panelRows" style="display:none"><div class="row-palette">
+                            <div class="row-option" data-cols="1"><div class="row-preview"><div class="rp-col"></div></div><span>1 Col</span></div>
+                            <div class="row-option" data-cols="2"><div class="row-preview"><div class="rp-col"></div><div class="rp-col"></div></div><span>2 Col</span></div>
+                            <div class="row-option" data-cols="3"><div class="row-preview"><div class="rp-col"></div><div class="rp-col"></div><div class="rp-col"></div></div><span>3 Col</span></div>
+                        </div></div>
+                        <div class="panel-section" id="panelSettings" style="display:none"><div class="settings-form">
+                            <div class="form-group"><label class="form-label">Width (px)</label><input type="number" class="f-input full-w" id="settingWidth" value="600" min="400" max="800" /></div>
+                            <div class="form-group"><label class="form-label">Page BG</label><div class="color-row"><input type="color" class="f-input color-input" id="settingBgColor" value="#f6f6f7" /><label class="cb-sm"><input type="checkbox" id="settingBgTrans" /><span>None</span></label></div></div>
+                            <div class="form-group"><label class="form-label">Content BG</label><div class="color-row"><input type="color" class="f-input color-input" id="settingContentBg" value="#ffffff" /><label class="cb-sm"><input type="checkbox" id="settingContentBgTrans" /><span>None</span></label></div></div>
+                            <div class="form-group"><label class="form-label">Font</label><select class="f-select full-w" id="settingFont"><option value="Arial,sans-serif">Arial</option><option value="Georgia,serif">Georgia</option><option value="Verdana,sans-serif">Verdana</option></select></div>
+                            <div class="form-group"><label class="form-label">Link Color</label><input type="color" class="f-input color-input" id="settingLinkColor" value="#E63C94" /></div>
+                        </div></div>
+                    </div>
+                    <div class="editor-canvas-wrap" id="editorCanvasWrap"><div class="editor-canvas" id="editorCanvas"><div class="canvas-placeholder"><p>Drag blocks here</p></div></div></div>
+                    <div class="editor-panel-right"><h4 class="panel-title">Properties</h4><div id="propertiesEmpty"><p>Select a block</p></div><div id="propertiesContent" style="display:none"></div></div>
+                </div>
+                <!-- Send Test -->
+                <div class="send-test-section"><input type="email" class="f-input" id="sendTestEmail" placeholder="Enter email address..." style="width:220px;" /><button type="button" class="btn-outline" id="sendTestBtn">Send Test</button></div>
+            </div>
+
+            <!-- SMS EDITOR -->
+            <div id="smsEditor" style="display:none"><div class="card"><div class="card-head"><h3>SMS</h3></div><div class="card-body-pad">
+                <div class="form-group"><label class="form-label">Template</label><select class="f-select full-w" id="smsTemplateSelect"><option value="">Custom</option><option value="welcome">Welcome</option><option value="promo">Promo</option><option value="reminder">Reminder</option></select></div>
+                <div class="form-group"><label class="form-label">Message</label><textarea class="f-input full-w" id="smsBody" rows="4" placeholder="Type..."></textarea><div class="char-counter"><span id="smsCharCount">0</span>/160</div></div>
+                <div class="form-group"><label class="form-label">Tag</label><select class="f-select" id="smsDynamicTag"><option value="">Insert...</option><option value="{{first_name}}">{{first_name}}</option><option value="{{promo_code}}">{{promo_code}}</option></select></div>
+            </div></div></div>
+
+            <!-- WA EDITOR -->
+            <div id="whatsappEditor" style="display:none">
+                <div class="wa-editor-layout">
+                    <!-- Left: Template & Config -->
+                    <div class="wa-config-panel">
+                        <div class="card"><div class="card-head"><h3>WhatsApp Template</h3><button type="button" class="btn-outline" id="waSyncTemplates">⟳ Sync Templates</button></div><div class="card-body-pad">
+                            <div class="form-group"><label class="form-label">Select Approved Template</label><select class="f-select full-w" id="waTemplateSelect"><option value="">Choose template...</option><option value="order_confirm">order_confirm</option><option value="shipping_update">shipping_update</option><option value="welcome_message">welcome_message</option><option value="promo_offer">promo_offer</option><option value="appointment_reminder">appointment_reminder</option></select></div>
+                            <div id="waTemplateDetails" style="display:none">
+                                <div class="wa-template-preview-box">
+                                    <div class="wa-tpl-name" id="waTplName"></div>
+                                    <div class="wa-tpl-category" id="waTplCategory"></div>
+                                    <div class="wa-tpl-lang" id="waTplLang"></div>
+                                </div>
+                                <!-- Image if template has one -->
+                                <div id="waImageSection" style="display:none" class="form-group">
+                                    <label class="form-label">Header Image</label>
+                                    <input type="text" class="f-input full-w" id="waImageUrl" placeholder="https://image-url.com/banner.jpg" />
+                                </div>
+                                <!-- Dynamic Tag Mapping -->
+                                <div class="form-group"><label class="form-label">Map Dynamic Variables</label>
+                                    <div id="waTagMappings" class="wa-tag-mappings"></div>
+                                </div>
+                                <!-- CTA Button -->
+                                <div id="waCtaSection" style="display:none" class="form-group">
+                                    <label class="form-label">CTA Button URL</label>
+                                    <input type="text" class="f-input full-w" id="waCtaUrl" placeholder="https://yoursite.com/link" />
+                                </div>
+                            </div>
+                        </div></div>
+                        <!-- Send Test -->
+                        <div class="send-test-section"><input type="tel" class="f-input" id="waSendTestNumber" placeholder="+91 98765 43210" style="width:180px;" /><button type="button" class="btn-outline" id="waSendTestBtn">Send Test</button></div>
+                    </div>
+                    <!-- Right: iPhone Visualizer -->
+                    <div class="wa-preview-panel">
+                        <div class="iphone-frame-wrap">
+                            <img src="iPhone 17.png" class="iphone-frame" alt="iPhone frame" />
+                            <div class="iphone-screen">
+                                <div class="wa-chat-screen">
+                                    <div class="wa-chat-header"><div class="wa-chat-avatar">B</div><div class="wa-chat-name">Your Business</div></div>
+                                    <div class="wa-chat-body" id="waChatBody">
+                                        <div class="wa-msg-placeholder">Select a template to preview</div>
+                                    </div>
+                                    <div class="wa-chat-input"><span>Type a message</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-nav"><button class="step-nav-btn prev" id="stepMessagePrev">← Back</button><button class="step-nav-btn next" id="stepMessageNext">Next: Schedule →</button></div>
+        </div>
+
+        <!-- STEP 3: Schedule -->
+        <div class="step-content" id="stepScheduling">
+            <div class="card"><div class="card-head"><h3>Send Timing</h3></div><div class="card-body-pad">
+                <div class="timing-options"><label class="radio-label"><input type="radio" name="sendTiming" value="now" checked /><span class="radio-custom"></span> Send immediately</label><label class="radio-label"><input type="radio" name="sendTiming" value="later" /><span class="radio-custom"></span> Schedule</label></div>
+                <div id="schedulePicker" style="display:none" class="schedule-picker"><div class="form-group"><label class="form-label">Date</label><input type="date" class="f-input" id="scheduleDate" /></div><div class="form-group"><label class="form-label">Time</label><input type="time" class="f-input" id="scheduleTime" /></div></div>
+            </div></div>
+            <div class="card"><div class="card-head"><h3>Frequency Capping</h3><label class="toggle-btn"><input type="checkbox" id="freqCapToggle" /><span class="toggle-slider"></span></label></div>
+                <div id="freqCapSection" style="display:none" class="card-body-pad">
+                    <p class="card-desc">Limit how often a user receives messages to avoid spam.</p>
+                    <div class="form-group"><label class="form-label">Max messages per user</label><div class="freq-row"><input type="number" class="f-input" id="freqCapCount" value="3" min="1" max="99" style="width:60px;" /><span class="freq-label">in the last</span><input type="number" class="f-input" id="freqCapWindow" value="1" min="1" max="99" style="width:50px;" /><select class="f-select" id="freqCapPeriod"><option value="minutes">Minutes</option><option value="hours">Hours</option><option value="days" selected>Days</option><option value="weeks">Weeks</option><option value="months">Months</option></select></div></div>
+                </div>
+            </div>
+            <div class="card"><div class="card-head"><h3>Send Out Rate</h3></div>
+                <div class="card-body-pad">
+                    <p class="card-desc">Throttle delivery speed to manage infrastructure load.</p>
+                    <div class="form-group"><label class="form-label">Rate limit</label><div class="freq-row"><input type="number" class="f-input" id="sendRateValue" value="400" min="1" style="width:80px;" /><select class="f-select" id="sendRateUnit"><option value="rpm">messages / min</option><option value="rph">messages / hour</option></select></div></div>
+                </div>
+            </div>
+            <div class="card"><div class="card-head"><h3>Summary</h3></div><div class="campaign-summary">
+                <div class="summary-row"><span class="summary-label">Channel</span><span class="summary-value" id="summaryChannel">—</span></div>
+                <div class="summary-row"><span class="summary-label">Type</span><span class="summary-value" id="summarySendType">—</span></div>
+                <div class="summary-row"><span class="summary-label">Audience</span><span class="summary-value" id="summaryAudience">—</span></div>
+                <div class="summary-row"><span class="summary-label">Variants</span><span class="summary-value" id="summaryVariants">—</span></div>
+                <div class="summary-row"><span class="summary-label">Timing</span><span class="summary-value" id="summaryTiming">—</span></div>
+            </div></div>
+            <div class="step-nav"><button class="step-nav-btn prev" id="stepSchedulingPrev">← Back</button><button class="step-nav-btn launch" id="launchCampaignBtn">🚀 Launch Campaign</button></div>
+        </div>
+    </div>
+</div>
+</main>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="createModal" style="display:none"><div class="modal"><div class="modal-header"><h3>Create Campaign</h3><button class="modal-close" id="closeCreateModal">×</button></div><div class="modal-body">
+    <div class="form-group"><label class="form-label">Channel</label><div class="modal-option-grid"><button class="modal-option active" data-modal-channel="email">✉ Email</button><button class="modal-option" data-modal-channel="sms">💬 SMS</button><button class="modal-option" data-modal-channel="whatsapp">📱 WhatsApp</button></div></div>
+    <div class="form-group"><label class="form-label">Send Type</label><div class="modal-option-grid"><button class="modal-option active" data-modal-sendtype="one-time">✓ One Time</button><button class="modal-option" data-modal-sendtype="event-triggered">⚡ Event Triggered</button></div></div>
+</div><div class="modal-footer"><button class="step-nav-btn prev" id="cancelCreateModal">Cancel</button><button class="step-nav-btn next" id="confirmCreateCampaign">Continue →</button></div></div></div>
+
+<div class="modal-overlay" id="abModal" style="display:none"><div class="modal"><div class="modal-header"><h3>Add Variant</h3><button class="modal-close" id="closeAbModal">×</button></div><div class="modal-body"><p style="font-size:12px;color:var(--grey-500);margin-bottom:12px;">How should the new variant be created?</p><div class="modal-option-grid"><button class="modal-option active" data-ab-mode="duplicate">📋 Duplicate Current</button><button class="modal-option" data-ab-mode="blank">✨ Start Fresh</button></div></div><div class="modal-footer"><button class="step-nav-btn prev" id="cancelAbModal">Cancel</button><button class="step-nav-btn next" id="confirmAbModal">Create</button></div></div></div>
+
+<div class="modal-overlay" id="templateModal" style="display:none"><div class="modal modal-lg"><div class="modal-header"><h3>Email Templates</h3><button class="modal-close" id="closeTemplateModal">×</button></div><div class="modal-body"><div class="template-grid" id="templateGrid"></div></div></div></div>
+
+<div class="modal-overlay" id="saveTemplateModal" style="display:none"><div class="modal"><div class="modal-header"><h3>Save as Template</h3><button class="modal-close" id="closeSaveTemplateModal">×</button></div><div class="modal-body"><div class="form-group"><label class="form-label">Template Name</label><input type="text" class="f-input full-w" id="saveTemplateName" placeholder="My Template..." /></div></div><div class="modal-footer"><button class="step-nav-btn prev" id="cancelSaveTemplate">Cancel</button><button class="step-nav-btn next" id="confirmSaveTemplate">Save</button></div></div></div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Inline Popovers (not browser prompts) -->
+<div class="popover" id="fallbackPopover" style="display:none">
+    <div class="popover-header">Set Fallback</div>
+    <div class="popover-body">
+        <p class="popover-desc">If this tag is empty for a user:</p>
+        <div class="popover-options">
+            <label class="radio-label"><input type="radio" name="fallbackMode" value="text" checked /><span class="radio-custom"></span> Use fallback text</label>
+            <label class="radio-label"><input type="radio" name="fallbackMode" value="skip" /><span class="radio-custom"></span> Don't send to this user</label>
+        </div>
+        <input type="text" class="f-input full-w" id="fallbackText" placeholder="e.g. there, Customer, Friend..." />
+    </div>
+    <div class="popover-footer">
+        <button type="button" class="btn-outline" id="fallbackCancel">Cancel</button>
+        <button type="button" class="step-nav-btn next" id="fallbackConfirm" style="padding:6px 14px;font-size:11px;">Insert Tag</button>
+    </div>
+</div>
+
+<div class="popover" id="linkPopover" style="display:none">
+    <div class="popover-header">Link</div>
+    <div class="popover-body">
+        <input type="url" class="f-input full-w" id="linkUrlInput" placeholder="https://example.com" />
+    </div>
+    <div class="popover-footer">
+        <button type="button" class="btn-outline" id="linkRemoveBtn">Unlink</button>
+        <button type="button" class="btn-outline" id="linkCancelBtn">Cancel</button>
+        <button type="button" class="step-nav-btn next" id="linkApplyBtn" style="padding:6px 14px;font-size:11px;">Apply</button>
+    </div>
+</div>
+
+<div class="popover" id="colorPopover" style="display:none">
+    <div class="popover-header">Text Color</div>
+    <div class="popover-body">
+        <input type="color" class="color-picker-large" id="textColorPicker" value="#E63C94" />
+        <div class="color-presets">
+            <button class="color-swatch" data-color="#0a0a0a"></button>
+            <button class="color-swatch" data-color="#E63C94"></button>
+            <button class="color-swatch" data-color="#1877F2"></button>
+            <button class="color-swatch" data-color="#41D252"></button>
+            <button class="color-swatch" data-color="#E14751"></button>
+            <button class="color-swatch" data-color="#555555"></button>
+            <button class="color-swatch" data-color="#FF8C00"></button>
+            <button class="color-swatch" data-color="#6B21A8"></button>
+        </div>
+    </div>
+    <div class="popover-footer">
+        <button type="button" class="btn-outline" id="colorCancelBtn">Cancel</button>
+        <button type="button" class="step-nav-btn next" id="colorApplyBtn" style="padding:6px 14px;font-size:11px;">Apply</button>
+    </div>
+</div>
+
+<script src="email-editor.js"></script>
+<script src="wa-editor.js"></script>
+<script src="campaigns.js"></script>
+</body>
+</html>
